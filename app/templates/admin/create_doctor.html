@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Create Doctor - Hospital Management System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-lg">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="mb-0"><i class="fas fa-user-plus"></i> Create Doctor Account</h2>
+                </div>
+                <div class="card-body p-5">
+                    <form method="POST">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="first_name" class="form-label">First Name <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="first_name" name="first_name" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="last_name" class="form-label">Last Name <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="last_name" name="last_name" required>
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
+                                <input type="email" class="form-control" id="email" name="email" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="username" class="form-label">Username <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="username" name="username" required>
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="phone" class="form-label">Phone Number <span class="text-danger">*</span></label>
+                                <input type="tel" class="form-control" id="phone" name="phone" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="specialization" class="form-label">Specialization <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="specialization" name="specialization" placeholder="e.g., Cardiology, Neurology" required>
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="license_number" class="form-label">License Number <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="license_number" name="license_number" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="experience_years" class="form-label">Years of Experience <span class="text-danger">*</span></label>
+                                <input type="number" class="form-control" id="experience_years" name="experience_years" min="0" max="70" required>
+                            </div>
+                        </div>
+                        
+                        <div class="alert alert-info mb-4">
+                            <i class="fas fa-info-circle"></i> 
+                            <strong>Temporary Password:</strong> A temporary password "temppassword123" will be set. 
+                            The doctor should change it on first login.
+                        </div>
+                        
+                        <div class="d-grid gap-2 mb-3">
+                            <button type="submit" class="btn btn-primary btn-lg">Create Doctor Account</button>
+                        </div>
+                        
+                        <a href="{{ url_for('admin.manage_doctors') }}" class="btn btn-secondary btn-lg w-100">Cancel</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

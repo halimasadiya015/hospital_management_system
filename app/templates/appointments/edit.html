@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Reschedule Appointment - Hospital Management System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-lg">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="mb-0"><i class="fas fa-edit"></i> Reschedule Appointment</h2>
+                </div>
+                <div class="card-body p-5">
+                    <!-- Appointment Details -->
+                    <div class="alert alert-info mb-4">
+                        <h6 class="mb-3">Current Appointment Details:</h6>
+                        <p class="mb-1">
+                            <strong>Doctor:</strong> Dr. {{ appointment.doctor.user.first_name }} {{ appointment.doctor.user.last_name }}
+                        </p>
+                        <p class="mb-1">
+                            <strong>Specialization:</strong> {{ appointment.doctor.specialization }}
+                        </p>
+                        <p class="mb-0">
+                            <strong>Current Date & Time:</strong> 
+                            {{ appointment.appointment_date.strftime('%B %d, %Y') }} at {{ appointment.appointment_time }}
+                        </p>
+                    </div>
+                    
+                    <form method="POST">
+                        {{ form.hidden_tag() }}
+                        
+                        <!-- New Date -->
+                        <div class="mb-4">
+                            {{ form.appointment_date.label(class="form-label") }}
+                            {% if form.appointment_date.errors %}
+                                {{ form.appointment_date(class="form-control is-invalid", type="date") }}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.appointment_date.errors %}
+                                        <i class="fas fa-exclamation-circle"></i> {{ error }}
+                                    {% endfor %}
+                                </div>
+                            {% else %}
+                                {{ form.appointment_date(class="form-control", type="date") }}
+                            {% endif %}
+                        </div>
+                        
+                        <!-- New Time -->
+                        <div class="mb-4">
+                            {{ form.appointment_time.label(class="form-label") }}
+                            {% if form.appointment_time.errors %}
+                                {{ form.appointment_time(class="form-control is-invalid") }}
+                                <div class="invalid-feedback d-block">
+                                    {% for error in form.appointment_time.errors %}
+                                        <i class="fas fa-exclamation-circle"></i> {{ error }}
+                                    {% endfor %}
+                                </div>
+                            {% else %}
+                                {{ form.appointment_time(class="form-control") }}
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Reason (Optional) -->
+                        <div class="mb-4">
+                            {{ form.reason.label(class="form-label") }}
+                            {% if form.reason.errors %}
+                                {{ form.reason(class="form-control is-invalid", rows=5) }}
+                            {% else %}
+                                {{ form.reason(class="form-control", rows=5, placeholder="Update reason if changed (optional)...") }}
+                            {% endif %}
+                        </div>
+                        
+                        <!-- Submit Buttons -->
+                        <div class="d-grid gap-2 mb-3">
+                            {{ form.submit(class="btn btn-primary btn-lg") }}
+                        </div>
+                        
+                        <a href="{{ url_for('patient.view_appointments') }}" class="btn btn-secondary btn-lg w-100">Cancel</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

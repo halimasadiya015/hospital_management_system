@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}Appointment Details - Hospital Management System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <a href="{{ url_for('doctor.schedule') }}" class="btn btn-secondary mb-3">
+                <i class="fas fa-arrow-left"></i> Back to Schedule
+            </a>
+            
+            <div class="card shadow-lg">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="mb-0"><i class="fas fa-user-injured"></i> Appointment Details</h2>
+                </div>
+                <div class="card-body p-5">
+                    <!-- Patient Info -->
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <h6 class="text-muted">Patient Information</h6>
+                            <p class="mb-1">
+                                <strong>Name:</strong> 
+                                {{ appointment.patient.user.first_name }} {{ appointment.patient.user.last_name }}
+                            </p>
+                            <p class="mb-1">
+                                <strong>Email:</strong> {{ appointment.patient.user.email }}
+                            </p>
+                            <p class="mb-1">
+                                <strong>Phone:</strong> {{ appointment.patient.user.phone }}
+                            </p>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="text-muted">Medical Information</h6>
+                            <p class="mb-1">
+                                <strong>Gender:</strong> {{ appointment.patient.gender or 'Not specified' }}
+                            </p>
+                            <p class="mb-1">
+                                <strong>Emergency Contact:</strong> {{ appointment.patient.emergency_contact or 'Not provided' }}
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <hr>
+                    
+                    <!-- Appointment Details -->
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <h6 class="text-muted">Appointment Details</h6>
+                            <p class="mb-1">
+                                <strong>Date:</strong> {{ appointment.appointment_date.strftime('%B %d, %Y') }}
+                            </p>
+                            <p class="mb-1">
+                                <strong>Time:</strong> {{ appointment.appointment_time }}
+                            </p>
+                            <p class="mb-0">
+                                <strong>Status:</strong> 
+                                <span class="badge bg-{{ 'success' if appointment.status == 'completed' else 'primary' }}">
+                                    {{ appointment.status }}
+                                </span>
+                            </p>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="text-muted">Medical History</h6>
+                            <p class="mb-1">
+                                <strong>Allergies:</strong> {{ appointment.patient.allergies or 'None reported' }}
+                            </p>
+                            <p class="mb-1">
+                                <strong>Medical History:</strong> {{ appointment.patient.medical_history or 'None reported' }}
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <hr>
+                    
+                    <!-- Reason -->
+                    <div class="mb-4">
+                        <h6 class="text-muted">Reason for Appointment</h6>
+                        <p>{{ appointment.reason }}</p>
+                    </div>
+                    
+                    <!-- Doctor's Notes -->
+                    {% if appointment.notes %}
+                    <div class="alert alert-info">
+                        <h6 class="alert-heading">Doctor's Notes</h6>
+                        <p class="mb-0">{{ appointment.notes }}</p>
+                    </div>
+                    {% endif %}
+                    
+                    <!-- Action Buttons -->
+                    {% if appointment.status != 'completed' and appointment.status != 'cancelled' %}
+                    <div class="mt-4">
+                        <a href="{{ url_for('doctor.add_appointment_notes', appointment_id=appointment.id) }}" 
+                           class="btn btn-primary btn-lg">
+                            <i class="fas fa-pen-square"></i> Add/Update Notes
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

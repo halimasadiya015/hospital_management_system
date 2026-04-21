@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - Hospital Management System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-lg-8">
+            <h1 class="mb-0">
+                <i class="fas fa-crown text-warning"></i> Admin Dashboard
+            </h1>
+            <p class="text-muted">System Overview & Management</p>
+        </div>
+    </div>
+    
+    <!-- System Statistics -->
+    <div class="row mb-4 g-3">
+        <div class="col-md-6 col-lg-3">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fas fa-users text-primary mb-3" style="font-size: 32px;"></i>
+                    <h6 class="card-title text-muted">Total Users</h6>
+                    <h2 class="text-primary">{{ total_users }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fas fa-user-injured text-success mb-3" style="font-size: 32px;"></i>
+                    <h6 class="card-title text-muted">Total Patients</h6>
+                    <h2 class="text-success">{{ total_patients }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fas fa-user-nurse text-info mb-3" style="font-size: 32px;"></i>
+                    <h6 class="card-title text-muted">Total Doctors</h6>
+                    <h2 class="text-info">{{ total_doctors }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fas fa-calendar text-warning mb-3" style="font-size: 32px;"></i>
+                    <h6 class="card-title text-muted">Total Appointments</h6>
+                    <h2 class="text-warning">{{ total_appointments }}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Additional Stats -->
+    <div class="row mb-4 g-3">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fas fa-calendar-day text-primary mb-3" style="font-size: 32px;"></i>
+                    <h6 class="card-title text-muted">Today's Appointments</h6>
+                    <h2 class="text-primary">{{ today_appointments }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fas fa-hourglass-half text-warning mb-3" style="font-size: 32px;"></i>
+                    <h6 class="card-title text-muted">Pending Appointments</h6>
+                    <h2 class="text-warning">{{ pending_appointments }}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Quick Actions -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="fas fa-cogs"></i> Quick Actions</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="{{ url_for('admin.manage_users') }}" class="btn btn-primary">
+                            <i class="fas fa-users"></i> Manage Users
+                        </a>
+                        <a href="{{ url_for('admin.manage_doctors') }}" class="btn btn-info">
+                            <i class="fas fa-user-nurse"></i> Manage Doctors
+                        </a>
+                        <a href="{{ url_for('admin.create_doctor') }}" class="btn btn-success">
+                            <i class="fas fa-user-plus"></i> Create Doctor Account
+                        </a>
+                        <a href="{{ url_for('admin.manage_appointments') }}" class="btn btn-warning">
+                            <i class="fas fa-calendar"></i> Manage Appointments
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

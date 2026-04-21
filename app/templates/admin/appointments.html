@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Appointments - Hospital Management System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mb-4"><i class="fas fa-calendar"></i> Manage Appointments</h1>
+    
+    <!-- Filter -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="btn-group" role="group">
+                <a href="{{ url_for('admin.manage_appointments', status='all') }}" 
+                   class="btn btn-{{ 'primary' if status_filter == 'all' else 'outline-primary' }}">
+                    All Appointments
+                </a>
+                <a href="{{ url_for('admin.manage_appointments', status='scheduled') }}" 
+                   class="btn btn-{{ 'primary' if status_filter == 'scheduled' else 'outline-primary' }}">
+                    Scheduled
+                </a>
+                <a href="{{ url_for('admin.manage_appointments', status='completed') }}" 
+                   class="btn btn-{{ 'primary' if status_filter == 'completed' else 'outline-primary' }}">
+                    Completed
+                </a>
+                <a href="{{ url_for('admin.manage_appointments', status='cancelled') }}" 
+                   class="btn btn-{{ 'primary' if status_filter == 'cancelled' else 'outline-primary' }}">
+                    Cancelled
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Patient</th>
+                            <th>Doctor</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                            <th>Reason</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for appointment in appointments.items %}
+                        <tr>
+                            <td>
+                                {{ appointment.patient.user.first_name }} {{ appointment.patient.user.last_name }}
+                            </td>
+                            <td>
+                                Dr. {{ appointment.doctor.user.first_name }} {{ appointment.doctor.user.last_name }}
+                            </td>
+                            <td>{{ appointment.appointment_date.strftime('%Y-%m-%d') }}</td>
+                            <td>{{ appointment.appointment_time }}</td>
+                            <td>
+                                <span class="badge bg-{{ 'success' if appointment.status == 'completed' else 'primary' if appointment.status == 'scheduled' else 'danger' }}">
+                                    {{ appointment.status }}
+                                </span>
+                            </td>
+                            <td>{{ appointment.reason[:30] }}...</td>
+                            <td>
+                                {% if appointment.status != 'cancelled' and appointment.status != 'completed' %}
+                                <form method="POST" 
+                                      action="{{ url_for('admin.cancel_appointment', appointment_id=appointment.id) }}" 
+                                      style="display: inline;"
+                                      onsubmit="return confirm('Cancel this appointment?');">
+                                    <button type="submit" class="btn btn-sm btn-danger">
+                                        <i class="fas fa-times"></i> Cancel
+                                    </button>
+                                </form>
+                                {% else %}
+                                <span class="text-muted small">-</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Pagination -->
+            <nav>
+                <ul class="pagination">
+                    {% if appointments.has_prev %}
+                        <li class="page-item">
+                            <a class="page-link" href="{{ url_for('admin.manage_appointments', page=appointments.prev_num, status=status_filter) }}">Previous</a>
+                        </li>
+                    {% endif %}
+                    
+                    {% for page_num in appointments.iter_pages() %}
+                        {% if page_num %}
+                            <li class="page-item {{ 'active' if page_num == appointments.page else '' }}">
+                                <a class="page-link" href="{{ url_for('admin.manage_appointments', page=page_num, status=status_filter) }}">{{ page_num }}</a>
+                            </li>
+                        {% endif %}
+                    {% endfor %}
+                    
+                    {% if appointments.has_next %}
+                        <li class="page-item">
+                            <a class="page-link" href="{{ url_for('admin.manage_appointments', page=appointments.next_num, status=status_filter) }}">Next</a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </div>
+    </div>
+</div>
+{% endblock %}

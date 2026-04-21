@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+
+{% block title %}Doctor Dashboard - Hospital Management System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-lg-8">
+            <h1 class="mb-0">
+                <i class="fas fa-stethoscope text-primary"></i> Welcome, Dr. {{ current_user.last_name }}!
+            </h1>
+            <p class="text-muted">{{ doctor.specialization }} - Dashboard</p>
+        </div>
+        <div class="col-lg-4 text-end">
+            <a href="{{ url_for('doctor.manage_time_slots') }}" class="btn btn-primary btn-lg">
+                <i class="fas fa-clock"></i> Manage Time Slots
+            </a>
+        </div>
+    </div>
+    
+    <!-- Quick Stats -->
+    <div class="row mb-4 g-3">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fas fa-calendar-day text-primary mb-3" style="font-size: 32px;"></i>
+                    <h6 class="card-title text-muted">Today's Appointments</h6>
+                    <h2 class="text-primary">{{ today_appointments|length }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fas fa-calendar-check text-success mb-3" style="font-size: 32px;"></i>
+                    <h6 class="card-title text-muted">Next 7 Days</h6>
+                    <h2 class="text-success">{{ upcoming_appointments|length }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fas fa-clock text-warning mb-3" style="font-size: 32px;"></i>
+                    <h6 class="card-title text-muted">Time Slots</h6>
+                    <h2 class="text-warning">{{ time_slots|length }}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Today's Appointments -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="fas fa-calendar-day"></i> Today's Appointments</h5>
+                </div>
+                <div class="card-body">
+                    {% if today_appointments %}
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Patient</th>
+                                        <th>Time</th>
+                                        <th>Reason</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for appointment in today_appointments %}
+                                    <tr>
+                                        <td><strong>{{ appointment.patient.user.first_name }} {{ appointment.patient.user.last_name }}</strong></td>
+                                        <td>{{ appointment.appointment_time }}</td>
+                                        <td>{{ appointment.reason[:50] }}...</td>
+                                        <td>
+                                            <span class="badge bg-{{ 'success' if appointment.status == 'completed' else 'primary' }}">
+                                                {{ appointment.status }}
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <a href="{{ url_for('doctor.view_appointment', appointment_id=appointment.id) }}" 
+                                               class="btn btn-sm btn-info">
+                                                <i class="fas fa-eye"></i> View
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle"></i> No appointments scheduled for today.
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Upcoming Appointments (Next 7 Days) -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0"><i class="fas fa-calendar-check"></i> Upcoming Appointments (Next 7 Days)</h5>
+                </div>
+                <div class="card-body">
+                    {% if upcoming_appointments %}
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Patient</th>
+                                        <th>Date</th>
+                                        <th>Time</th>
+                                        <th>Reason</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for appointment in upcoming_appointments %}
+                                    <tr>
+                                        <td><strong>{{ appointment.patient.user.first_name }} {{ appointment.patient.user.last_name }}</strong></td>
+                                        <td>{{ appointment.appointment_date.strftime('%B %d, %Y') }}</td>
+                                        <td>{{ appointment.appointment_time }}</td>
+                                        <td>{{ appointment.reason[:40] }}...</td>
+                                        <td>
+                                            <a href="{{ url_for('doctor.view_appointment', appointment_id=appointment.id) }}" 
+                                               class="btn btn-sm btn-info">
+                                                <i class="fas fa-eye"></i> View
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle"></i> No appointments scheduled for the next 7 days.
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

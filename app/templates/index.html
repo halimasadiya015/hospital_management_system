@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Hospital Management System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Hero Section -->
+    <section class="hero-section mb-5" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 60px 0; border-radius: 10px; color: white;">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-3">Welcome to Hospital Management System</h1>
+                <p class="lead mb-4">Your modern solution for managing hospital appointments and patient care. Easy booking, scheduling, and patient management.</p>
+                {% if not current_user.is_authenticated %}
+                    <div>
+                        <a href="{{ url_for('auth.register') }}" class="btn btn-light btn-lg me-2">Register Now</a>
+                        <a href="{{ url_for('auth.login') }}" class="btn btn-outline-light btn-lg">Login</a>
+                    </div>
+                {% else %}
+                    {% if current_user.role == 'patient' %}
+                        <a href="{{ url_for('patient.book_appointment') }}" class="btn btn-light btn-lg">Book Appointment</a>
+                    {% elif current_user.role == 'doctor' %}
+                        <a href="{{ url_for('doctor.dashboard') }}" class="btn btn-light btn-lg">View Schedule</a>
+                    {% elif current_user.role == 'admin' %}
+                        <a href="{{ url_for('admin.dashboard') }}" class="btn btn-light btn-lg">Admin Dashboard</a>
+                    {% endif %}
+                {% endif %}
+            </div>
+            <div class="col-lg-6 text-center">
+                <i class="fas fa-hospital" style="font-size: 150px; opacity: 0.3;"></i>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Features Section -->
+    <section class="features-section mb-5">
+        <h2 class="text-center mb-5">Key Features</h2>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 text-center border-0 shadow-sm">
+                    <div class="card-body">
+                        <i class="fas fa-calendar-check text-primary mb-3" style="font-size: 48px;"></i>
+                        <h5 class="card-title">Easy Booking</h5>
+                        <p class="card-text">Book appointments with available doctors in just a few clicks.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 text-center border-0 shadow-sm">
+                    <div class="card-body">
+                        <i class="fas fa-user-md text-success mb-3" style="font-size: 48px;"></i>
+                        <h5 class="card-title">Professional Doctors</h5>
+                        <p class="card-text">Access our network of highly qualified medical professionals.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 text-center border-0 shadow-sm">
+                    <div class="card-body">
+                        <i class="fas fa-shield-alt text-warning mb-3" style="font-size: 48px;"></i>
+                        <h5 class="card-title">Secure System</h5>
+                        <p class="card-text">Your data is protected with secure authentication and encryption.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100 text-center border-0 shadow-sm">
+                    <div class="card-body">
+                        <i class="fas fa-mobile-alt text-danger mb-3" style="font-size: 48px;"></i>
+                        <h5 class="card-title">Responsive Design</h5>
+                        <p class="card-text">Access from any device, anytime, anywhere with our mobile-friendly interface.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- User Roles Section -->
+    <section class="roles-section mb-5" style="background-color: #f8f9fa; padding: 40px 0; border-radius: 10px;">
+        <h2 class="text-center mb-5">For Different Users</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-user-injured text-primary mb-3" style="font-size: 64px;"></i>
+                        <h5 class="card-title">Patients</h5>
+                        <ul class="list-unstyled text-start mt-3">
+                            <li><i class="fas fa-check text-success"></i> Register and create profile</li>
+                            <li><i class="fas fa-check text-success"></i> Book appointments</li>
+                            <li><i class="fas fa-check text-success"></i> View appointment history</li>
+                            <li><i class="fas fa-check text-success"></i> Reschedule/cancel appointments</li>
+                            <li><i class="fas fa-check text-success"></i> Receive confirmations</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-user-nurse text-success mb-3" style="font-size: 64px;"></i>
+                        <h5 class="card-title">Doctors</h5>
+                        <ul class="list-unstyled text-start mt-3">
+                            <li><i class="fas fa-check text-success"></i> Manage availability</li>
+                            <li><i class="fas fa-check text-success"></i> View patient appointments</li>
+                            <li><i class="fas fa-check text-success"></i> Add appointment notes</li>
+                            <li><i class="fas fa-check text-success"></i> Set time slots</li>
+                            <li><i class="fas fa-check text-success"></i> View patient history</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-user-tie text-warning mb-3" style="font-size: 64px;"></i>
+                        <h5 class="card-title">Administrators</h5>
+                        <ul class="list-unstyled text-start mt-3">
+                            <li><i class="fas fa-check text-success"></i> Manage users</li>
+                            <li><i class="fas fa-check text-success"></i> Create doctor accounts</li>
+                            <li><i class="fas fa-check text-success"></i> View system statistics</li>
+                            <li><i class="fas fa-check text-success"></i> Monitor appointments</li>
+                            <li><i class="fas fa-check text-success"></i> System oversight</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    {% if not current_user.is_authenticated %}
+    <section class="cta-section text-center mb-5" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 60px 0; border-radius: 10px; color: white;">
+        <h2 class="mb-3">Ready to Get Started?</h2>
+        <p class="lead mb-4">Join our hospital management system today and streamline your healthcare experience.</p>
+        <a href="{{ url_for('auth.register') }}" class="btn btn-light btn-lg me-2">Create Account</a>
+        <a href="{{ url_for('main.contact') }}" class="btn btn-outline-light btn-lg">Contact Us</a>
+    </section>
+    {% endif %}
+</div>
+{% endblock %}
