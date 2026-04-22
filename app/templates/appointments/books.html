@@ -93,11 +93,11 @@
 
 <script>
 // Dynamic time slot loading
-document.getElementById('appointmentDate').addEventListener('change', function() {
+function loadAvailableTimes() {
     const doctorId = document.getElementById('doctor_id').value;
-    const date = this.value;
+    const date = document.getElementById('appointmentDate').value;
     
-    if (!doctorId || !date) return;
+    if (!doctorId || doctorId == 0 || !date) return;
     
     const loadingMsg = document.getElementById('loadingMessage');
     const timeSelect = document.getElementById('appointmentTime');
@@ -108,7 +108,7 @@ document.getElementById('appointmentDate').addEventListener('change', function()
         .then(response => response.json())
         .then(data => {
             loadingMsg.style.display = 'none';
-            timeSelect.innerHTML = '<option value="">Select Time</option>';
+            timeSelect.innerHTML = '<option value="">-- Select Time --</option>';
             
             if (data.times && data.times.length > 0) {
                 data.times.forEach(time => {
@@ -130,6 +130,9 @@ document.getElementById('appointmentDate').addEventListener('change', function()
             console.error('Error:', error);
             alert('Error loading available times');
         });
-});
+}
+
+document.getElementById('appointmentDate').addEventListener('change', loadAvailableTimes);
+document.getElementById('doctor_id').addEventListener('change', loadAvailableTimes);
 </script>
 {% endblock %}
