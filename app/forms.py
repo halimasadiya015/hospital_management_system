@@ -149,7 +149,11 @@ class AppointmentBookingForm(FlaskForm):
         "Appointment Date", validators=[DataRequired()], format="%Y-%m-%d"
     )
 
-    appointment_time = SelectField("Appointment Time", choices=[("", "-- Select Time --")], validators=[DataRequired()])
+    appointment_time = SelectField(
+        "Appointment Time",
+        choices=[("", "-- Select Time --")],
+        validators=[DataRequired()],
+    )
 
     reason = TextAreaField(
         "Reason for Appointment", validators=[DataRequired(), Length(min=10, max=500)]
@@ -157,29 +161,26 @@ class AppointmentBookingForm(FlaskForm):
 
     submit = SubmitField("Book Appointment")
 
-def __init__(self, *args, **kwargs):
+    def __init__(self, *args, **kwargs):
         """Initialize form with available doctors"""
         super().__init__(*args, **kwargs)
         doctors = Doctor.query.filter_by(is_available=True).all()
-        
-        choices = [(0, '-- Select a Doctor --')]
-        grouped = {}
+
+        choices = [(0, "-- Select a Doctor --")]
         for doctor in doctors:
-            spec = doctor.specialization or 'General'
-            if spec not in grouped:
-                grouped[spec] = []
-            grouped[spec].append((doctor.id, f"Dr. {doctor.user.first_name} {doctor.user.last_name}"))
-        
-        for spec in sorted(grouped.keys()):
-            for doc_id, doc_name in grouped[spec]:
-                choices.append((doc_id, doc_name))
-        
+            choices.append(
+                (
+                    doctor.id,
+                    f"Dr. {doctor.user.first_name} {doctor.user.last_name} - {doctor.specialization}",
+                )
+            )
+
         self.doctor_id.choices = choices
-    
+
     def validate_doctor_id(self, field):
         """Ensure a valid doctor is selected"""
         if field.data == 0:
-            raise ValidationError('Please select a doctor.')
+            raise ValidationError("Please select a doctor.")
 
     def validate_appointment_date(self, field):
         """

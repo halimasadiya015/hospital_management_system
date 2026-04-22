@@ -92,7 +92,6 @@
 </div>
 
 <script>
-// Dynamic time slot loading
 function loadAvailableTimes() {
     const doctorId = document.getElementById('doctor_id').value;
     const date = document.getElementById('appointmentDate').value;
@@ -113,8 +112,8 @@ function loadAvailableTimes() {
             if (data.times && data.times.length > 0) {
                 data.times.forEach(time => {
                     const option = document.createElement('option');
-                    option.value = time;
                     option.textContent = time;
+                    option.value = time.split(' - ')[0];
                     timeSelect.appendChild(option);
                 });
             } else {
